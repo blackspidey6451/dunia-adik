@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8">
 <title>Dunia Adik</title>
-<meta name="claude:search" content="Laman bermain untuk anak kecil sekitar umur dua tahun, dalam Bahasa Melayu. Ada tiga kad besar: Main (enam game sentuh), Cerita (video YouTube pilihan) dan Jom Sebut (haiwan, buah, kenderaan, badan, warna, adab). Gaya kartun langit dan bukit, dengan kunci ibu bapa. Toddler game page, kids launcher.">
+<meta name="claude:search" content="Laman bermain dan belajar untuk kanak-kanak kecil, dalam Bahasa Melayu. Ada dua dunia: Ayra &amp; Aisyah (game sentuh mudah untuk umur sekitar 2 tahun) dan Ahmad &amp; Addin (persediaan prasekolah: huruf, nombor, Jawi, menulis, wuduk, doa). Kedua-duanya ada video cerita pilihan. Gaya kartun langit dan bukit, dengan kunci ibu bapa. Toddler game page, kids launcher.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#2aa7e8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Naskh+Arabic:wght@700&display=swap">
@@ -33,11 +33,10 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 #lockhint{position:fixed;right:80px;bottom:28px;color:#fff;font-size:15px;background:rgba(27,40,90,.75);border-radius:14px;padding:3px 12px}
 @media(orientation:landscape){#lock{top:12px;bottom:auto}#lockhint{top:26px;bottom:auto}}
 </style>
-<svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="800" fill="#2aa7e8"/><rect y="250" width="400" height="550" fill="#64c8f5"/><circle cx="330" cy="100" r="46" fill="#ffd94f"/><circle cx="330" cy="100" r="66" fill="#ffd94f" opacity=".28"/><g fill="#fff" class="cloud"><ellipse cx="80" cy="150" rx="52" ry="20"/><circle cx="68" cy="134" r="22"/><circle cx="96" cy="130" r="27"/><ellipse cx="260" cy="290" rx="44" ry="16"/><circle cx="256" cy="276" r="21"/></g><path d="M0 620Q90 520 210 600T400 570V800H0z" fill="#8bd463"/><path d="M0 690Q120 610 250 680T400 650V800H0z" fill="#58b848"/><path d="M0 750Q140 700 400 745V800H0z" fill="#3b9a3c"/><g fill="#fff"><circle cx="40" cy="712" r="5"/><circle cx="118" cy="700" r="5"/><circle cx="300" cy="705" r="5"/><circle cx="362" cy="690" r="5"/></g></svg>
-<main id="app"><section id="home"><h1 id="tajuk">Dunia Adik</h1><div class="cards">
-<button class="card c1" data-go="main"><span data-art="belon"></span><span>Main</span></button>
-<button class="card c2" data-go="cerita"><span data-art="tv"></span><span>Cerita</span></button>
-<button class="card c3" data-go="jom"><span data-art="mulut"></span><span>Jom Sebut</span></button></div></section>
+<svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect class="s1" width="400" height="800" fill="#2aa7e8"/><rect class="s2" y="250" width="400" height="550" fill="#64c8f5"/><circle cx="330" cy="100" r="46" fill="#ffd94f"/><circle cx="330" cy="100" r="66" fill="#ffd94f" opacity=".28"/><g fill="#fff" class="cloud"><ellipse cx="80" cy="150" rx="52" ry="20"/><circle cx="68" cy="134" r="22"/><circle cx="96" cy="130" r="27"/><ellipse cx="260" cy="290" rx="44" ry="16"/><circle cx="256" cy="276" r="21"/></g><path class="h1" d="M0 620Q90 520 210 600T400 570V800H0z" fill="#8bd463"/><path class="h2" d="M0 690Q120 610 250 680T400 650V800H0z" fill="#58b848"/><path class="h3" d="M0 750Q140 700 400 745V800H0z" fill="#3b9a3c"/><g fill="#fff"><circle cx="40" cy="712" r="5"/><circle cx="118" cy="700" r="5"/><circle cx="300" cy="705" r="5"/><circle cx="362" cy="690" r="5"/></g></svg>
+<main id="app"><section id="home"><h1 id="tajuk">Dunia Adik</h1><div class="cards two">
+<button class="card c4" data-go="a"><span data-art="girls"></span><span>Ayra &amp; Aisyah</span></button>
+<button class="card c5" data-go="b"><span data-art="boys"></span><span>Ahmad &amp; Addin<small>Jom ke prasekolah</small></span></button></div></section>
 <section id="view" hidden></section></main>
 <button id="lock" aria-label="Kunci ibu bapa. Tekan dan tahan tiga saat"></button><span id="lockhint" hidden>Tahan 3 saat</span>
 <style>
@@ -87,6 +86,37 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 .say{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;border-radius:24px;padding:6px 26px;font-size:34px;font-weight:800;white-space:nowrap;pointer-events:none}
 </style>
 <style>
+.cards.two{grid-template-rows:repeat(2,minmax(0,1fr))}.two .card{grid-template-columns:none;grid-template-rows:minmax(0,1fr) auto;text-align:center}.two .card .art{height:min(26vh,250px)}
+.card small{display:block;font-size:19px;font-weight:600}.c4{background:#ff6fa5}.c5{background:#2f63d8}
+.sub .cloud,.sub #scene circle:not(.cloud *){opacity:0}.grid:has(.stars){grid-auto-rows:minmax(178px,1fr)}.q .big{font-size:min(34vmin,190px)}.vids .tile{max-width:460px}
+@media(orientation:landscape){.two .card .art{height:min(52vh,260px)}.cards.two{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.world{height:100%;padding:4px 18px 26px;max-width:1100px;margin:auto}.world .cards{height:100%}
+#scene .s1,#scene .s2,#scene .h1,#scene .h2,#scene .h3{transition:fill .5s}
+.pra #scene .s1{fill:#2f63d8}.pra #scene .s2{fill:#6fa0f5}.pra #scene .h1{fill:#ffd36b}.pra #scene .h2{fill:#ffb23e}.pra #scene .h3{fill:#f0912a}
+.big{font-size:clamp(44px,15vw,92px);line-height:1.05;font-weight:800;display:grid;place-items:center}.jw{font-family:"Noto Naskh Arabic",serif;line-height:1.6;font-weight:700}
+.four{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));grid-auto-rows:minmax(118px,auto)}.four .tile{padding:8px 4px;font-size:17px;border-radius:22px}.four .big{font-size:44px}.rtl{direction:rtl}
+.list{display:flex;flex-direction:column}.list .tile{flex:none;display:flex;gap:14px;text-align:start;padding:12px 16px;min-height:74px;font-size:21px}.no1{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px;text-shadow:0 1px 3px rgba(0,0,0,.45)}.list .tile>span{width:auto;height:auto}
+.Aa{color:var(--red)}.doa .tile{flex-basis:300px;grid-template-rows:96px auto}.doa .ar{display:block;font-size:27px;line-height:1.9;font-weight:700}
+.tile{position:relative}.stars{display:flex;justify-content:center;gap:2px}.stars i{width:20px;height:20px}.stars .off{opacity:.2;filter:grayscale(1)}
+.quiz{height:100%;display:flex;flex-direction:column;gap:12px;padding:0 16px 24px;max-width:900px;margin:auto}
+.dots{flex:none;display:flex;justify-content:center;gap:8px}.dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.4)}.dots .on{background:var(--sun)}
+.q{flex:1 1 0;min-height:0;background:#fff;border-radius:30px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
+.q>.art{flex:1;min-height:0;max-height:200px}.word{font-size:clamp(28px,9vw,44px);line-height:1.1}.word u{text-decoration:none;color:var(--red);background:#ffe3e5;border-radius:12px}
+.opts{flex:1.1 1 0;min-height:0;display:grid;gap:14px;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr)}.opts.n3{grid-template-columns:repeat(3,1fr);flex:.6 1 0}.opts .tile{grid-template-rows:minmax(0,1fr);padding:8px;overflow:hidden}.opts .tile .art{max-height:none}.opts.n2{grid-template-columns:1fr}
+.right{background:#d8f7c9}.many{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:5px;width:100%;height:100%}.many .art{width:var(--z);height:var(--z)}.m1{--z:min(22vmin,92px)}.m2{--z:min(17vmin,72px)}.m3{--z:min(13.5vmin,58px)}
+.sum{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;height:100%;font-size:44px}.sum .many{--z:min(13vmin,60px)}
+.row5{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.row5 .art,.tanya{width:min(17vmin,76px);height:min(17vmin,76px)}.tanya{display:grid;place-items:center;border:4px dashed #b9b2dd;border-radius:16px;font-size:34px}
+.suku{display:flex;flex-wrap:wrap;gap:12px;flex:.6 1 0;align-content:center;justify-content:center}.suku .tile{flex:0 1 130px;min-height:88px;font-size:36px}.suku .tile:disabled{opacity:.25}
+.slots{display:flex;gap:8px}.slots b{min-width:84px;min-height:60px;padding:2px 10px;border-radius:16px;border:4px dashed #b9b2dd;display:grid;place-items:center;font-size:34px}.slots .on{border:4px solid #58b848;background:#e6f8dc}
+.memo{height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:10px;padding:4px 14px 24px;max-width:760px;margin:auto}.memo button{border-radius:22px;background:var(--violet);border:5px solid #fff;padding:8px;min-height:0}.memo span{display:block;height:100%;visibility:hidden}.memo .up{background:#fff}.memo .up span{visibility:visible}.memo .done{background:#d8f7c9}
+.tip{flex:none;background:#fff;border-radius:18px;padding:8px 16px;text-align:center}.wud .tile{grid-template-rows:minmax(0,1fr) auto;font-size:19px}.wud [data-n]::after{content:attr(data-n);position:absolute;top:8px;left:8px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#2b7d2b;color:#fff;font-size:24px}
+.fin{height:100%;display:grid;align-content:center;justify-items:center;gap:18px;padding:20px}.fin .stars i{width:min(24vmin,120px);height:min(24vmin,120px)}.fin h2{font-size:52px;color:#fff;text-shadow:0 4px 0 #1b3f94}.fin .go{font-size:26px;padding:14px 34px}
+.tabs{flex:none;display:flex;gap:8px;justify-content:center}.tabs button{min-width:64px;min-height:48px;border-radius:16px;background:rgba(255,255,255,.75);font-size:21px;font-weight:800;padding:0 12px}.tabs .on{background:var(--sun)}
+.tl button{flex:0 0 60px;background:#fff;padding:12px;color:var(--ink)}.nx{transform:scaleX(-1)}.tl{gap:26px}
+.cap{position:absolute;top:8px;right:8px;width:44px;height:44px;opacity:.14;filter:grayscale(1)}[aria-pressed=true]{background:#e6f8dc}[aria-pressed=true] .cap{opacity:1;filter:none}
+@media(orientation:landscape){.quiz{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)}.dots,.tip{grid-column:1/-1}.q[hidden]~.opts,.tip~.opts{grid-column:1/-1}.q[hidden]~.opts.n4,.wud{grid-template-columns:repeat(4,1fr)}.opts.n2{grid-template-columns:1fr 1fr}.memo{grid-template-columns:repeat(6,1fr);max-width:none}.big{font-size:min(20vh,92px)}}
+</style>
+<style>
 .over{position:fixed;inset:0;z-index:30;background:rgba(24,22,66,.88);display:grid;place-items:center;padding:16px;overflow-y:auto}
 .panel{width:min(100%,460px);background:#fff;border-radius:28px;padding:22px;display:grid;gap:16px}
 .panel h2{font-size:26px;line-height:1.15}.panel p{font-size:16px}.row{display:flex;flex-wrap:wrap;gap:8px}
@@ -99,6 +129,7 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 <div id="gate" class="over" hidden><div class="panel" id="gatebox"></div></div>
 <div id="rest" class="over" hidden><div><span data-art="bulan"></span><h2>Masa rehat</h2><p>Jom simpan dulu. Esok main lagi.</p></div></div>
 <script src="art.js"></script>
+<script src="pra.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -128,7 +159,7 @@ let ac;const audio=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();
 function tone(f,t=.3,type='sine',vol=.25,when=0,to){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+when;o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+t);g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+t);o.connect(g).connect(a.destination);o.start(s);o.stop(s+t)}
 const pop=()=>tone(700,.13,'triangle',.35,0,160),yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.2,i*.1)),tap=()=>tone(440,.1,'sine',.18,0,660);
 const synth=window.speechSynthesis;let voice;const pickV=()=>{const v=synth?.getVoices()||[];voice=v.find(x=>/^ms/i.test(x.lang))||v.find(x=>/^id/i.test(x.lang))};pickV();if(synth)synth.onvoiceschanged=pickV;
-function say(t){if(!synth||!t)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?.lang||'ms-MY';if(voice)u.voice=voice;u.rate=.85;u.pitch=1.15;synth.speak(u)}catch{}}
+function say(t,en){if(!synth||!t)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);const ev=en&&synth.getVoices().find(x=>/^en/i.test(x.lang));u.lang=en?ev?.lang||'en-US':voice?.lang||'ms-MY';if(en?ev:voice)u.voice=en?ev:voice;u.rate=.85;u.pitch=1.15;synth.speak(u)}catch{}}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function party(x=innerWidth/2,y=innerHeight/2,n=26,c){if(calm)return;for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${x}px;top:${y}px;background:${c||rnd(WARNA)[1]}`;document.body.append(b);const a=Math.random()*6.28,d=60+Math.random()*170;b.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+90}px) rotate(500deg)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>b.remove()}}
 
@@ -146,24 +177,26 @@ if(HOSTED){
   addEventListener('click',()=>{if(locked&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches)document.documentElement.requestFullscreen?.().catch(()=>{})});
 }
 function back(){if(!$('#gate').hidden){shut();return}if(!$('#rest').hidden)return;if(route){tap();go(route.split('/').slice(0,-1).join('/'))}else tap()}
-function go(r){clean?.();clean=null;synth?.cancel();route=r;const h=!r;$('#home').hidden=!h;$('#lock').hidden=!h;$('#lockhint').hidden=true;const v=$('#view');v.hidden=h;v.innerHTML='';if(h)return;const[a,b,c]=r.split('/');({main:b?()=>G[b]():menuMain,cerita:c!=null?()=>play(b,+c):b?()=>vids(b):menuCerita,jom:b?()=>jom(b):menuJom})[a]()}
+function go(r){clean?.();clean=null;synth?.cancel();route=r;const h=!r;$('#home').hidden=!h;$('#lock').hidden=!h;$('#lockhint').hidden=true;const v=$('#view');v.hidden=h;v.innerHTML='';if(h){document.body.classList.remove('pra','sub');return}const[w,a,b,c]=r.split('/');document.body.classList.toggle('pra',w==='b');document.body.classList.toggle('sub',!!a);pra=w==='b';if(!a)return dunia(w);({main:b?()=>(pra?pk.G:G)[b]():menuMain,cerita:c!=null?()=>play(b,+c):b?()=>vids(b):menuCerita,jom:b?()=>pra?pk.jom(b):jom(b):menuJom})[a]()}
+let pra=false,pk;const P=()=>route.split('/')[0]+'/',cer=()=>pra?pk.CERITA:CERITA;
+function dunia(w){const p=w==='b';page(p?'Ahmad &amp; Addin':'Ayra &amp; Aisyah',`<div class="world"><div class="cards">${[['main',p?'blok':'belon','Main','c1'],['cerita','tv','Cerita','c2'],['jom',p?'buku':'mulut',p?'Jom Belajar':'Jom Sebut','c3']].map(c=>`<button class="card ${c[3]}" data-go="${w}/${c[0]}"><span>${art(c[1])}</span><span>${c[2]}</span></button>`).join('')}</div></div>`)}
 function page(title,html,extra=''){const v=$('#view');v.innerHTML=`<div class="bar"><button class="rb" id="bk" aria-label="Balik">${art('balik')}</button><h2>${title}</h2>${extra}</div><div class="body">${html}</div>`;$('#bk').onclick=back;return $('.body',v)}
 const grid=(a,c='')=>`<div class="grid ${c}">${a.join('')}</div>`;
 const tile=(id,ic,t)=>`<button class="tile" data-go="${id}"><span>${art(ic)}</span><span>${t}</span></button>`;
-addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tap();const r=b.dataset.go;go(r);if(!r.includes('cerita/'))say({main:'Jom main',cerita:'Jom tengok cerita',jom:'Jom sebut'}[r]||'')}});
-const menuMain=()=>page('Main',grid(Object.entries(GAME).map(([k,g])=>tile('main/'+k,g[0],g[1]))));
-const menuJom=()=>page('Jom Sebut',grid(Object.entries(JOM).map(([k,g])=>tile('jom/'+k,g[0],g[1]))));
+addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tap();const r=b.dataset.go;go(r);say({a:'Ayra dan Aisyah',b:'Ahmad dan Addin','a/main':'Jom main','b/main':'Jom main','a/cerita':'Jom tengok cerita','b/cerita':'Jom tengok cerita','a/jom':'Jom sebut','b/jom':'Jom belajar'}[r]||'')}});
+const menuMain=()=>page('Main',grid(Object.entries(pra?pk.GAME:GAME).map(([k,g])=>tile(P()+'main/'+k,g[0],g[1]+(pra&&k!=='tulis'?pk.star(pk.bintang(k)):'')))));
+const menuJom=()=>page(pra?'Jom Belajar':'Jom Sebut',grid(Object.entries(pra?pk.JOM:JOM).map(([k,g])=>tile(P()+'jom/'+k,g[0],g[1]))));
 
 /* ---------- Cerita ---------- */
 const vt=(to,id,t,k)=>`<button class="tile vid" data-go="${to}" style="--k:${k}"><span class="pic">${art('tv')}${HOSTED?`<img alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" onerror="this.remove()">`:''}</span><span>${esc(t)}</span></button>`;
-const menuCerita=()=>page('Cerita',grid(Object.entries(CERITA).map(([k,c])=>vt('cerita/'+k,c[2][0][0],c[0],c[1])),'vids'));
-const vids=k=>page(esc(CERITA[k][0]),grid(CERITA[k][2].map((v,i)=>vt(`cerita/${k}/${i}`,v[0],v[1],CERITA[k][1])),'vids'));
+const menuCerita=()=>page('Cerita',grid(Object.entries(cer()).map(([k,c])=>vt(P()+'cerita/'+k,c[2][0][0],c[0],c[1])),'vids'));
+const vids=k=>page(esc(cer()[k][0]),grid(cer()[k][2].map((v,i)=>vt(`${P()}cerita/${k}/${i}`,v[0],v[1],cer()[k][1])),'vids'));
 let ytReady;const yt=()=>ytReady??=new Promise(r=>{if(window.YT?.Player)return r();window.onYouTubeIframeAPIReady=r;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)});
-function play(k,i){const[id,t]=CERITA[k][2][i],me=route;
+function play(k,i){const[id,t]=cer()[k][2][i],me=route;
   if(!HOSTED){const b=page(esc(t),`<div class="player"><div class="note"><span style="width:120px">${art('tv')}</span><p>Laman Claude tak benarkan YouTube dimainkan di sini. Video ini akan dibuka di luar app.</p><a class="go" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">Buka di YouTube</a></div></div>`);return b}
   // sandbox tanpa allow-popups: sentuhan pada logo atau tajuk tak boleh bawa anak keluar ke YouTube
   const b=page(esc(t),`<div class="player"><iframe id="yt" title="${esc(t)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&fs=0&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"></iframe></div>`);
-  yt().then(()=>{if(route===me)new YT.Player('yt',{events:{onReady:e=>e.target.playVideo(),onStateChange:e=>{if(e.data===0&&route===me)go('cerita/'+k)},onError:()=>{if(route===me)$('.player',b).innerHTML='<div class="note"><p>Video ini tak dapat dimainkan. Cuba yang lain.</p></div>'}}})});
+  yt().then(()=>{if(route===me)new YT.Player('yt',{events:{onReady:e=>e.target.playVideo(),onStateChange:e=>{if(e.data===0&&route===me)go(P()+'cerita/'+k)},onError:()=>{if(route===me)$('.player',b).innerHTML='<div class="note"><p>Video ini tak dapat dimainkan. Cuba yang lain.</p></div>'}}})});
 }
 
 /* ---------- Jom Sebut ---------- */
@@ -190,7 +223,7 @@ const NOMBOR='satu dua tiga empat lima enam tujuh lapan sembilan sepuluh'.split(
 const G={
 belon(){const b=page(GAME.belon[1],'<div class="num" aria-hidden="true"></div>');let n=0,list=[],last=0,raf,due=0;
   const add=()=>{const w=rnd(WARNA),e=document.createElement('button');e.className='pop';e.setAttribute('aria-label','Belon '+w[0]);e.style.setProperty('--c',w[1]);e.innerHTML=art('belon');b.append(e);const s=e.offsetWidth,o={e,x:Math.random()*(b.clientWidth-s),y:b.clientHeight,v:55+Math.random()*45,p:Math.random()*6};list.push(o);
-    e.onpointerdown=ev=>{if(o.dead)return;o.dead=1;e.remove();pop();party(ev.clientX,ev.clientY,12,w[1]);n++;$('.num',b).textContent=n;say(NOMBOR[n-1]);if(n===10){n=0;setTimeout(()=>{if(route==='main/belon'){yay();party();say('Pandai! Sepuluh belon');$('.num',b).textContent=''}},900)}}};
+    e.onpointerdown=ev=>{if(o.dead)return;o.dead=1;e.remove();pop();party(ev.clientX,ev.clientY,12,w[1]);n++;$('.num',b).textContent=n;say(NOMBOR[n-1]);if(n===10){n=0;setTimeout(()=>{if(route==='a/main/belon'){yay();party();say('Pandai! Sepuluh belon');$('.num',b).textContent=''}},900)}}};
   const step=t=>{const d=Math.min((t-last)/1000,.05);last=t;due-=d;if(due<0&&list.length<6){add();due=.8}list=list.filter(o=>{if(o.dead)return 0;o.y-=o.v*d;o.e.style.transform=`translate(${o.x+Math.sin(t/900+o.p)*14}px,${o.y}px)`;if(o.y<-220){o.e.remove();return 0}return 1});raf=requestAnimationFrame(step)};
   raf=requestAnimationFrame(step);clean=()=>cancelAnimationFrame(raf);say('Pecahkan belon')},
 mana(){const all=[...HAIWAN,...BUAH,...KENDERAAN];let ok=0,ans,busy;
@@ -222,17 +255,17 @@ suap(){const b=page(GAME.suap[1],`<div class="feed"><div class="bear">${art('ber
   clean=()=>clearTimeout(tm);fill();say('Beruang lapar. Jom suap!')}
 };
 
+pk=PRA({page,grid,say,tap,tone,yay,party,rnd,shuf,$,$$,load,save,calm,HAIWAN,BUAH,KENDERAAN,WARNA,NOMBOR,go,route:()=>route,clean:f=>clean=f});
+
 /* ---------- Ibu bapa ---------- */
 let left=0,mins=+load('masa',0)||0;left=mins*60;
-const nama=()=>{const n=load('nama','').trim();$('#tajuk').textContent=n?`Dunia ${n}`:'Dunia Adik'};nama();
 setInterval(()=>{if(mins&&!document.hidden&&$('#gate').hidden&&$('#rest').hidden&&--left<=0){go('');$('#rest').hidden=false;$('#lock').style.zIndex=26;say('Masa rehat')}},1000);
 const L=$('#lock');let hold,t0;const end=()=>{cancelAnimationFrame(hold);if(t0){t0=0;L.style.setProperty('--p','0%');$('#lockhint').hidden=false;setTimeout(()=>$('#lockhint').hidden=true,1600)}};
 L.onpointerdown=e=>{L.setPointerCapture?.(e.pointerId);t0=performance.now();const f=t=>{if(!t0)return;const p=(t-t0)/3000;L.style.setProperty('--p',Math.min(p,1)*100+'%');if(p>=1){t0=0;L.style.setProperty('--p','0%');ask()}else hold=requestAnimationFrame(f)};hold=requestAnimationFrame(f)};L.onpointerup=L.onpointercancel=end;L.onkeydown=e=>{if(e.key==='Enter')ask()};
 const box=$('#gatebox'),shut=()=>{$('#gate').hidden=true};
 function ask(){const a=3+(Math.random()*6|0),c=4+(Math.random()*5|0),s=a+c;$('#gate').hidden=false;box.innerHTML=`<p>Untuk ibu bapa sahaja</p><h2>${a} + ${c} = ?</h2><div class="row">${shuf([s,s+2,s-1,s+3]).map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div><button id="tutup">Tutup</button>`;$('#tutup').onclick=shut;box.querySelector('.row').onclick=e=>{const n=e.target.dataset.n;if(n)+n===s?panel():shut()}}
-function panel(){box.innerHTML=`<h2>Bilik ibu bapa</h2><label for="nm">Nama anak<input id="nm" maxlength="16" autocomplete="off" placeholder="Adik"></label><p>Nama disimpan dalam telefon ini sahaja.</p><div><p>Had masa main</p><div class="row" id="ms">${[0,10,15,20,30].map(m=>`<button data-m="${m}" class="${m===mins?'on':''}">${m?m+' minit':'Tiada'}</button>`).join('')}</div></div><button class="main" id="keluar">Buka kunci dan keluar</button><button id="tutup">Sambung main</button>`;
-  $('#nm').value=load('nama','');$('#nm').oninput=e=>{save('nama',e.target.value);nama()};
-  $('#ms').onclick=e=>{const m=e.target.dataset.m;if(m==null)return;mins=+m;left=mins*60;save('masa',mins);$$('#ms button').forEach(q=>q.classList.toggle('on',q===e.target))};
+function panel(){box.innerHTML=`<h2>Bilik ibu bapa</h2><div><p>Had masa main</p><div class="row" id="ms">${[0,10,15,20,30].map(m=>`<button data-m="${m}" class="${m===mins?'on':''}">${m?m+' minit':'Tiada'}</button>`).join('')}</div></div><button class="main" id="keluar">Buka kunci dan keluar</button><button id="tutup">Sambung main</button>`;
+    $('#ms').onclick=e=>{const m=e.target.dataset.m;if(m==null)return;mins=+m;left=mins*60;save('masa',mins);$$('#ms button').forEach(q=>q.classList.toggle('on',q===e.target))};
   $('#tutup').onclick=()=>{shut();if(!$('#rest').hidden){$('#rest').hidden=true;left=mins*60}};
   $('#keluar').onclick=()=>{locked=false;const d=depth;if(d)history.go(-d);document.exitFullscreen?.().catch(()=>{});box.innerHTML='<h2>Kunci dah dibuka</h2><p>Sekarang boleh tekan Back untuk keluar.</p><button class="main" id="semula">Kunci semula</button>';$('#semula').onclick=()=>{locked=true;guard();shut();if(!$('#rest').hidden){$('#rest').hidden=true;left=mins*60}}}}
 let wl;const awake=()=>navigator.wakeLock?.request('screen').then(w=>wl=w).catch(()=>{});if(HOSTED){addEventListener('click',()=>{if(!wl||wl.released)awake()})}
