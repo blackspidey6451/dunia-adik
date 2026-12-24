@@ -44,7 +44,7 @@ b_bulatan:`<circle cx="50" cy="50" r="42" fill="#f4424f"/>`,b_segi3:`<path d="M5
 function PRA(A){
 const{page,grid,say,tap,tone,yay,party,rnd,shuf,$,$$,load,save,calm,HAIWAN,BUAH,KENDERAAN,WARNA,NOMBOR}=A;
 const ABJAD='Ayam:ayam Bola:bola Cawan:cawan Durian:durian Epal:epal Foto:foto Gajah:gajah Hadiah:hadiah Ikan:ikan Jam:jam Kucing:kucing Lembu:lembu Monyet:monyet Nasi:nasi Oren:oren Pisang:pisang Quran:quran Rumah:rumah Singa:singa Tembikai:tembikai Ular:ular Van:van Wau:wau Xilofon:muzik Yoyo:yoyo Zirafah:zirafah'.split(' ').map(s=>{const[w,a]=s.split(':');return{h:w[0],w,a}});
-const ANGKA=[...NOMBOR,'sebelas','dua belas','tiga belas','empat belas','lima belas','enam belas','tujuh belas','lapan belas','sembilan belas','dua puluh'];
+const ANGKA=NOMBOR;
 const JAWI='ا:Alif ب:Ba ت:Ta ة:Ta_Marbutah ث:Tha ج:Jim چ:Ca ح:Ha خ:Kha د:Dal ذ:Zal ر:Ra ز:Zai س:Sin ش:Syin ص:Sad ض:Dad ط:Ta ظ:Za ع:Ain غ:Ghain ڠ:Nga ف:Fa ڤ:Pa ق:Qaf ک:Kaf ݢ:Ga ل:Lam م:Mim ن:Nun و:Wau ۏ:Va ه:Ha ء:Hamzah ي:Ya ڽ:Nya'.split(' ').map(s=>{const[g,n]=s.split(':');return{g,n:n.replace('_',' ')}});
 const JQ=JAWI.filter(j=>!'طهة'.includes(j.g));
 const BENTUK=[['bulatan','bulatan'],['segi3','segi tiga'],['segi4','segi empat sama'],['segi4t','segi empat tepat'],['bujur','bujur'],['bintang','bintang'],['hati','hati'],['rombus','rombus']];
