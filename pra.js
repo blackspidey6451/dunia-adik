@@ -42,7 +42,7 @@ b_bulatan:`<circle cx="50" cy="50" r="42" fill="#f4424f"/>`,b_segi3:`<path d="M5
 });ART.b_bintang=ART.bintang;
 
 function PRA(A){
-const{page,grid,say,tap,tone,yay,party,rnd,shuf,$,$$,load,save,calm,HAIWAN,BUAH,KENDERAAN,WARNA,NOMBOR}=A;
+const{page,grid,say,ucap,bunyi,muat,tap,tone,yay,party,rnd,shuf,$,$$,load,save,calm,HAIWAN,BUAH,KENDERAAN,WARNA,NOMBOR}=A;
 const ABJAD='Ayam:ayam Bola:bola Cawan:cawan Durian:durian Epal:epal Foto:foto Gajah:gajah Hadiah:hadiah Ikan:ikan Jam:jam Kucing:kucing Lembu:lembu Monyet:monyet Nasi:nasi Oren:oren Pisang:pisang Quran:quran Rumah:rumah Singa:singa Tembikai:tembikai Ular:ular Van:van Wau:wau Xilofon:muzik Yoyo:yoyo Zirafah:zirafah'.split(' ').map(s=>{const[w,a]=s.split(':');return{h:w[0],w,a}});
 const ANGKA=NOMBOR;
 const JAWI='ا:Alif ب:Ba ت:Ta ة:Ta_Marbutah ث:Tha ج:Jim چ:Ca ح:Ha خ:Kha د:Dal ذ:Zal ر:Ra ز:Zai س:Sin ش:Syin ص:Sad ض:Dad ط:Ta ظ:Za ع:Ain غ:Ghain ڠ:Nga ف:Fa ڤ:Pa ق:Qaf ک:Kaf ݢ:Ga ل:Lam م:Mim ن:Nun و:Wau ۏ:Va ه:Ha ء:Hamzah ي:Ya ڽ:Nya'.split(' ').map(s=>{const[g,n]=s.split(':');return{g,n:n.replace('_',' ')}});
@@ -57,7 +57,7 @@ const RASA=['gembira','sedih','marah','takut','letih','sayang'],HARI=['Ahad','Is
 const BOLEH=[['gigi','Gosok gigi'],['sabun','Basuh tangan'],['baju','Pakai baju'],['kasut','Pakai kasut'],['nasi','Makan sendiri'],['kotak','Kemas mainan'],['beg','Kemas beg'],['salam','Beri salam']];
 
 const GAME={huruf:['blok','Cari Huruf'],awal:['kucing','Huruf Pertama'],suku:['buku','Susun Perkataan'],tulis:['pensel','Jom Tulis'],kira:['epal','Jom Kira'],tambah:['bola','Campur'],banding:['anggur','Lebih Banyak?'],pola:['warna','Apa Seterusnya?'],bentuk:['b_segi3','Cari Bentuk'],memori:['mana','Padan Gambar'],jawi:['quran','Cari Jawi'],wuduk:['wTangan','Susun Wuduk']};
-const JOM={huruf:['blok','Huruf ABC'],nombor:['jam','Nombor 1-20'],jawi:['quran','Huruf Jawi'],doa:['salam','Doa Harian'],rukun:['bulan','Rukun'],bentuk:['b_bintang','Bentuk'],english:['rumah','English'],rasa:['gembira','Perasaan'],hari:['bunga','Hari'],boleh:['kasut','Saya Boleh!']};
+const JOM={huruf:['blok','Huruf ABC'],nombor:['jam','Nombor 1-20'],jawi:['quran','Huruf Jawi'],doa:['salam','Doa Harian'],rukun:['bulan','Rukun'],bentuk:['b_bintang','Bentuk'],english:['rumah','English & Arab'],rasa:['gembira','Perasaan'],hari:['bunga','Hari'],boleh:['kasut','Saya Boleh!']};
 const CERITA={
 pasti:['TV PASTI','#35b26a',[['IfhXRXsqY6g','Mudahnya Tulis ABC'],['ujAnNwffLyg','Jom Tulis Nombor'],['5vNbrOk_C1c','Huruf Jawi'],['5Joqg2sdrwU','7 Hari Dalam Seminggu'],['A42bB2btEgc','13 Rukun Solat'],['srrsi3EEWd8','Lagu Wuduk'],['XPDVz0U60cU','10 Malaikat'],['ZAcxyEwyVp4','25 Rasul'],['-R8MBCSGjj4','Rukun Negara'],['NE-gfojWAB0','Doa Masuk Tandas']]],
 omar:['Omar & Hana','#ff9720',[['Wyktc1cEbb4','Rukun Islam'],['srPizSaWszI','Adab Makan'],['9W5WeRDaYig','Doa Selepas Wuduk'],['T78RVUSgi7Q','Doa Naik Kenderaan'],['hPwvGou9tcg','4 Sifat Nabi'],['QJlabBO1gPE','Sayang Allah dan Nabi'],['NnOw02TLuuU','Zikir Tidur'],['vA-di7cIdy8','Koleksi Lagu 27 Minit']]],
@@ -123,7 +123,7 @@ jawi:()=>JAWI.map(j=>[`<span class="big jw" lang="ms-Arab">${j.g}</span><span>${
 doa:()=>DOA.map(d=>[`<span>${art(d[0])}</span><span>${d[1]}<span class="ar" dir="rtl" lang="ar">${d[2]}</span><small>${d[3]}</small></span>`,`Doa ${d[1]}`]),
 rukun:()=>RUKUN.flatMap(([t,l])=>l.map((r,i)=>[`<b class="no1" style="background:${WARNA[i][1]}">${i+1}</b><span><small>${t}</small>${r}</span>`,r])),
 bentuk:()=>BENTUK.map(b=>[`<span>${art('b_'+b[0])}</span><span>${b[1][0].toUpperCase()+b[1].slice(1)}</span>`,b[1]]),
-english:()=>ENG.map(e=>[`<span>${art(e[0])}</span><span>${e[1]}<small>${e[2]}</small></span>`,e[1],'en']),
+english:()=>ENG.map(e=>[`<span>${art(e[0])}</span><span>${e[1]}<span class="dwi"><bdi lang="ar">${KAMUS[e[0]][1]}</bdi></span><small>${e[2]}</small></span>`,e[0],'dua']),
 rasa:()=>RASA.map(r=>[`<span>${art(r)}</span><span>${r[0].toUpperCase()+r.slice(1)}</span>`,`Saya rasa ${r}`]),
 hari:()=>HARI.map((h,i)=>[`<b class="no1" style="background:${[...WARNA,['','#ff7fb0']][i][1]}">${i+1}</b><span>${h}${new Date().getDay()===i?'<small>Hari ini</small>':''}</span>`,`Hari ${h}`])
 };
@@ -131,7 +131,7 @@ const KELAS={huruf:'',nombor:'four',jawi:'four rtl',doa:'vids doa',rukun:'list',
 function jom(k){
   if(k==='boleh')return boleh();const T=L[k]();
   const b=page(JOM[k][1],grid(T.map((t,i)=>`<button class="tile" data-i="${i}">${t[0]}</button>`),KELAS[k]));
-  b.onclick=e=>{const t=e.target.closest('[data-i]');if(!t)return;tap();t.classList.remove('hop');void t.offsetWidth;t.classList.add('hop');const x=T[t.dataset.i];say(x[1],x[2])}}
+  b.onclick=e=>{const t=e.target.closest('[data-i]');if(!t)return;tap();t.classList.remove('hop');void t.offsetWidth;t.classList.add('hop');const x=T[t.dataset.i];if(x[2]==='dua')return ucap([[KAMUS[x[1]][0],'en'],[KAMUS[x[1]][1],'ar']],()=>bunyi(x[1]));say(x[1])}}
 function boleh(){const d=new Date(),h=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;let[t,l]=(load('boleh','')+'|').split('|');let s=new Set(t===h&&l?l.split(','):[]);
   const b=page('Saya Boleh!',grid(BOLEH.map(x=>`<button class="tile" data-k="${x[0]}" aria-pressed="${s.has(x[0])}"><span>${art(x[0])}</span><span>${x[1]}</span><i class="cap">${art('bintang')}</i></button>`)));say('Hari ini saya boleh buat apa?');
   b.onclick=e=>{const c=e.target.closest('[data-k]');if(!c)return;const k=c.dataset.k,on=!s.has(k);on?s.add(k):s.delete(k);c.setAttribute('aria-pressed',on);save('boleh',h+'|'+[...s]);if(!on)return tap();yay();party(e.clientX,e.clientY,14);say(s.size===BOLEH.length?'Hebat! Semua dah siap!':`${BOLEH.find(x=>x[0]===k)[1]}. Pandai!`)}}
