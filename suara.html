@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Uji suara Dunia Adik</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;background:#2aa7e8;font:18px/1.4 system-ui,sans-serif;color:#2b2250}main{max-width:620px;margin:auto;padding:16px}h1{color:#fff;font-size:32px;line-height:1.1;margin:8px 0}p{margin:8px 0}section{background:#fff;border-radius:20px;padding:14px;margin:12px 0}h2{font-size:20px;margin:0 0 8px}div.r{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #ddd}button{min-height:52px;padding:6px 16px;border:0;border-radius:14px;background:#7c4bd0;color:#fff;font:inherit;font-weight:700}button.ok{background:#247a3a}small{display:block;font-size:14px;overflow-wrap:anywhere}#pilih{font-weight:700;color:#247a3a}</style></head>
+<body><main><h1>Uji suara Arab</h1><section><p>1. Tekan <b>Dengar</b> satu demi satu.<br>2. Bila dengar "Qittah", tekan <b>Guna ini</b>.<br>3. Tutup dan buka semula Dunia Adik.</p><p id="pilih"></p></section>
+<section><h2>Arab: قِطَّة</h2><div id="a"></div></section><section><h2>Untuk banding</h2><div id="b"></div></section><section><small id="info"></small></section></main>
+<script>
+const S=window.speechSynthesis,$=i=>document.getElementById(i);let simpan=null;try{simpan=JSON.parse(localStorage.getItem('dunia-ar'))}catch{}
+const papar=()=>$('pilih').textContent=simpan?`Pilihan sekarang: ${simpan.n||simpan.l}`:'Belum pilih suara.';
+function baris(tuan,nama,teks,l,v,arab){const d=document.createElement('div'),t=document.createElement('span'),st=document.createElement('small'),g=document.createElement('span'),b=document.createElement('button');d.className='r';t.textContent=nama;st.textContent=l;t.append(st);b.textContent='Dengar';g.append(b);
+b.onclick=()=>{S.cancel();const u=new SpeechSynthesisUtterance(teks);u.lang=l.replace('_','-');if(v)u.voice=v;u.rate=.85;st.textContent=l+': dihantar';u.onstart=()=>st.textContent=l+': mula';u.onend=()=>st.textContent+=', siap';u.onerror=e=>st.textContent=l+': ralat '+e.error;window.u=u;setTimeout(()=>S.speak(u),80)};
+if(arab){const c=document.createElement('button');c.className='ok';c.textContent='Guna ini';c.style.marginLeft='6px';c.onclick=()=>{simpan={l,n:v?.name||''};try{localStorage.setItem('dunia-ar',JSON.stringify(simpan));papar()}catch{$('pilih').textContent='Tak dapat simpan pilihan.'}};g.append(c)}d.append(t,g);tuan.append(d)}
+function lukis(){const V=S?.getVoices()||[],A=V.filter(v=>/^ar/i.test(v.lang));$('a').textContent=$('b').textContent='';A.forEach((v,i)=>baris($('a'),`${i+1}. ${v.name}`,'قِطَّة',v.lang,v,1));['ar-SA','ar','ar-XA','ar-EG'].forEach((l,i)=>baris($('a'),`${A.length+i+1}. Kod ${l}`,'قِطَّة',l,null,1));baris($('b'),'Melayu','Kucing','ms-MY');baris($('b'),'Inggeris','Cat','en-US');
+$('info').textContent=S?`Jumlah suara: ${V.length}. Arab: ${A.length}. Bahasa: ${[...new Set(V.map(v=>v.lang))].slice(0,80).join(', ')}. ${navigator.userAgent}`:'Pelayar ini tiada suara.'}
+papar();lukis();if(S)S.onvoiceschanged=lukis;
+</script></body></html>

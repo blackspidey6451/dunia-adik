@@ -172,10 +172,17 @@ function tone(f,t=.3,type='sine',vol=.25,when=0,to){const a=audio();if(!a)return
 const pop=()=>tone(700,.13,'triangle',.35,0,160),yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.2,i*.1)),tap=()=>tone(440,.1,'sine',.18,0,660);
 const synth=window.speechSynthesis;let voice;const pickV=()=>{const v=synth?.getVoices()||[];voice=v.find(x=>/^ms/i.test(x.lang))||v.find(x=>/^id/i.test(x.lang))};pickV();if(synth)synth.onvoiceschanged=pickV;
 let giliran=0;
-function ujar(t,l){const u=new SpeechSynthesisUtterance(t),V=synth.getVoices(),v=l==='ms'?voice:V.find(x=>x.lang.toLowerCase().startsWith(l));if(l!=='ms'&&V.length&&!v)return null;u.lang=v?.lang||{ms:'ms-MY',en:'en-US',ar:'ar-SA'}[l];if(v)u.voice=v;u.rate=.85;u.pitch=l==='ar'?1:1.15;return u}
-// ucap([[teks,bahasa],...]) sebut satu demi satu, kemudian panggil siap
-function ucap(L,siap){const g=++giliran;henti();let sudah;const tamat=()=>{if(sudah)return;sudah=1;clearTimeout(tm);if(g===giliran)siap?.()};const tm=setTimeout(tamat,1200+L.length*1900);
-  if(!synth)return void setTimeout(tamat,300);try{synth.cancel();const U=L.map(([t,l])=>t&&ujar(t,l)).filter(Boolean);if(!U.length)return tamat();U.at(-1).onend=U.at(-1).onerror=tamat;ucap.u=U;U.forEach(u=>synth.speak(u))}catch{tamat()}}
+// Senarai cara memanggil suara bagi satu bahasa: pilihan pengguna dahulu, kemudian suara telefon, akhir sekali kod bahasa sahaja
+const cara=l=>{const V=synth.getVoices(),A=[];if(l==='ms')return[{v:voice,l:voice?.lang||'ms-MY'}];if(l==='ar')try{const p=JSON.parse(load('ar','null'));if(p)A.push({v:p.n?V.find(x=>x.name===p.n&&x.lang===p.l):null,l:p.l})}catch{}
+  const m=V.filter(x=>x.lang.toLowerCase().startsWith(l));if(m[0])A.push({v:m[0],l:m[0].lang});for(const k of l==='ar'?['ar-SA','ar','ar-XA','ar-EG']:['en-US','en-GB'])A.push({l:k});return A};
+const jadi={};
+// ucap([[teks,bahasa],...]) sebut satu demi satu, kemudian panggil siap. Kalau satu suara gagal, cuba yang berikutnya.
+function ucap(L,siap){const g=++giliran;henti();const hidup=()=>g===giliran;L=L.filter(x=>x[0]);if(!synth)return void setTimeout(()=>hidup()&&siap?.(),300);try{synth.cancel()}catch{}
+  const satu=i=>{if(!hidup())return;if(i>=L.length)return siap?.();const[t,l]=L[i],C=cara(l);let n=jadi[l]||0;if(n>=C.length)n=0;let baki=C.length;
+    const cuba=()=>{if(!hidup())return;const c=C[n],u=new SpeechSynthesisUtterance(t);u.lang=c.l.replace('_','-');if(c.v)u.voice=c.v;u.rate=.85;u.pitch=l==='ar'?1:1.15;let sudah,mula=0;const t0=performance.now();
+      const akhir=ok=>{if(sudah)return;sudah=1;clearTimeout(tm);if(!hidup())return;if(ok||--baki<=0){if(ok)jadi[l]=n;return satu(i+1)}n=(n+1)%C.length;try{synth.cancel()}catch{}setTimeout(cuba,60)};
+      const tm=setTimeout(()=>akhir(mula),l==='ms'?6000:mula?5000:3200);u.onstart=()=>{mula=1};u.onend=()=>akhir(mula||performance.now()-t0>250);u.onerror=()=>akhir(false);ucap.u=u;try{synth.speak(u)}catch{akhir(false)}};cuba()};
+  satu(0)}
 const say=(t,l)=>{if(t)ucap([[t,l||'ms']])};
 const tiga=(k,ms)=>[[ms,'ms'],...(KAMUS[k]?[[KAMUS[k][0],'en'],[KAMUS[k][1],'ar']]:[])];
 const dwi=k=>KAMUS[k]?`<span class="dwi"><i lang="en">${KAMUS[k][0]}</i><bdi lang="ar">${KAMUS[k][1]}</bdi></span>`:'';
